@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { X, Link as LinkIcon, Clapperboard, Tv, Search, Users, Loader2, Check } from 'lucide-react';
+import { Alert, Button, Input, Label, TextField } from '@heroui/react';
 import { motion, AnimatePresence } from 'motion/react';
-import { twMerge } from 'tailwind-merge';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useModalDismiss } from '@/hooks/useModalDismiss';
 import { useScrollLock } from '@/hooks/useScrollLock';
@@ -27,10 +27,7 @@ interface CreateClipModalProps {
   mother?: string;
 }
 
-const inputClass =
-  'w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl text-sm font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-300 dark:focus:ring-indigo-700 transition-all';
-const labelClass =
-  'text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider';
+const labelClass = 'text-xs font-medium text-zinc-500';
 
 function MetaStatusIcon({ fetchingMeta, metaStatus }: { fetchingMeta: boolean; metaStatus: 'idle' | 'ok' | 'fail' }) {
   if (fetchingMeta) return <Loader2 className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-indigo-400 animate-spin" />;
@@ -79,10 +76,10 @@ export default function CreateClipModal({
               <Clapperboard className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />
             </div>
             <div>
-              <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                {form.asBongnudo ? '봉누도 2' : form.isEdit ? 'Edit Clip' : 'New Clip'}
+              <p className="text-xs text-zinc-500">
+                {form.asBongnudo ? '봉누도 2' : form.isEdit ? '수정' : '새 클립'}
               </p>
-              <h2 className="text-lg font-black text-slate-800 dark:text-white">
+              <h2 className="text-lg font-semibold">
                 {form.isEdit
                   ? '클립 수정'
                   : showCandidates
@@ -93,12 +90,9 @@ export default function CreateClipModal({
               </h2>
             </div>
           </div>
-          <button
-            onClick={dismiss}
-            className="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <Button isIconOnly size="sm" variant="ghost" aria-label="닫기" onPress={dismiss}>
+            <X className="size-4" />
+          </Button>
         </div>
 
         {!form.isEdit && (
@@ -109,18 +103,14 @@ export default function CreateClipModal({
                 ['candidates', '인기 후보'],
               ] as const
             ).map(([key, label]) => (
-              <button
+              <Button
                 key={key}
-                type="button"
-                onClick={() => setMode(key)}
-                className={`rounded-full px-3 py-1.5 text-xs font-black ${
-                  mode === key
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300'
-                }`}
+                size="sm"
+                variant={mode === key ? 'primary' : 'tertiary'}
+                onPress={() => setMode(key)}
               >
                 {label}
-              </button>
+              </Button>
             ))}
           </div>
         )}
@@ -166,18 +156,20 @@ export default function CreateClipModal({
 
           {/* 클립 URL */}
           <motion.section variants={clipModalRevealItem} className="space-y-1.5" data-zod-field="url">
-            <label className={labelClass}>클립 URL *</label>
-            <div className="relative">
-              <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="url"
-                value={form.url}
-                onChange={(e) => form.handleUrlChange(e.target.value)}
-                placeholder="https://chzzk.naver.com/clips/..."
-                className={twMerge(inputClass, 'pl-10 pr-10')}
-              />
-              <MetaStatusIcon fetchingMeta={form.fetchingMeta} metaStatus={form.metaStatus} />
-            </div>
+            <TextField
+              isRequired
+              type="url"
+              value={form.url}
+              onChange={form.handleUrlChange}
+              className="w-full"
+            >
+              <Label>클립 URL</Label>
+              <div className="relative">
+                <LinkIcon className="pointer-events-none absolute left-3 top-1/2 z-[1] size-4 -translate-y-1/2 text-zinc-400" />
+                <Input className="pl-9 pr-16" placeholder="https://chzzk.naver.com/clips/..." />
+                <MetaStatusIcon fetchingMeta={form.fetchingMeta} metaStatus={form.metaStatus} />
+              </div>
+            </TextField>
           </motion.section>
 
           {/* 연관된 스트리머 */}
@@ -310,15 +302,11 @@ export default function CreateClipModal({
           </motion.section>
 
           {/* 클립 제목 */}
-          <motion.section variants={clipModalRevealItem} className="space-y-1.5" data-zod-field="title">
-            <label className={labelClass}>클립 제목 *</label>
-            <input
-              type="text"
-              value={form.title}
-              onChange={(e) => form.setTitle(e.target.value)}
-              placeholder="클립 제목을 입력하세요"
-              className={inputClass}
-            />
+          <motion.section variants={clipModalRevealItem} data-zod-field="title">
+            <TextField isRequired value={form.title} onChange={form.setTitle} className="w-full">
+              <Label>클립 제목</Label>
+              <Input placeholder="클립 제목을 입력하세요" />
+            </TextField>
           </motion.section>
 
           {/* 썸네일 */}
@@ -354,16 +342,10 @@ export default function CreateClipModal({
                 </motion.div>
               )}
             </AnimatePresence>
-            <div className="relative">
-              <LinkIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="url"
-                value={form.thumbnailUrl}
-                onChange={(e) => form.setThumbnailUrl(e.target.value)}
-                placeholder="https://..."
-                className={twMerge(inputClass, 'pl-10')}
-              />
-            </div>
+            <TextField type="url" value={form.thumbnailUrl} onChange={form.setThumbnailUrl} className="w-full">
+              <Label className="sr-only">썸네일 URL</Label>
+              <Input placeholder="https://..." />
+            </TextField>
           </motion.section>
 
           {/* 날짜 & 설명 */}
@@ -373,66 +355,48 @@ export default function CreateClipModal({
                 클립 날짜{' '}
                 <span className="text-slate-300 normal-case font-bold">(선택)</span>
               </label>
-              <input
-                type="date"
-                value={form.clipDate}
-                onChange={(e) => form.setClipDate(e.target.value)}
-                className={inputClass}
-              />
+              <TextField type="date" value={form.clipDate} onChange={form.setClipDate} className="w-full">
+                <Label className="sr-only">클립 날짜</Label>
+                <Input />
+              </TextField>
             </div>
             <div className="space-y-1.5">
               <label className={labelClass}>
                 설명{' '}
                 <span className="text-slate-300 normal-case font-bold">(선택)</span>
               </label>
-              <input
-                type="text"
-                value={form.description}
-                onChange={(e) => form.setDescription(e.target.value)}
-                placeholder="한줄 설명..."
-                className={inputClass}
-              />
+              <TextField value={form.description} onChange={form.setDescription} className="w-full">
+                <Label className="sr-only">설명</Label>
+                <Input placeholder="한줄 설명..." />
+              </TextField>
             </div>
           </motion.section>
 
-          <AnimatePresence>
-            {form.error && (
-              <motion.p
-                key={form.error}
-                initial={{ opacity: 0, y: -4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-bold text-red-500 dark:bg-red-900/20"
-              >
-                {form.error}
-              </motion.p>
-            )}
-          </AnimatePresence>
+          {form.error ? (
+            <Alert status="danger">
+              <Alert.Indicator />
+              <Alert.Content>
+                <Alert.Description>{form.error}</Alert.Description>
+              </Alert.Content>
+            </Alert>
+          ) : null}
 
-          <motion.div variants={clipModalRevealItem} className="flex gap-3 pt-2">
-            <motion.button
-              type="button"
-              whileTap={{ scale: 0.98 }}
-              onClick={dismiss}
-              className="flex-1 rounded-2xl border border-slate-200 py-3 text-sm font-black text-slate-500 transition-all hover:bg-slate-50 dark:border-slate-700 dark:text-slate-400 dark:hover:bg-slate-800"
-            >
+          <div className="flex gap-2 pt-2">
+            <Button type="button" variant="outline" fullWidth onPress={dismiss}>
               취소
-            </motion.button>
-            <motion.button
-              type="submit"
-              disabled={form.submitting}
-              whileTap={{ scale: form.submitting ? 1 : 0.98 }}
-              className="flex-1 rounded-2xl bg-indigo-600 py-3 text-sm font-black text-white shadow-lg shadow-indigo-200 transition-all hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 dark:shadow-none"
-            >
+            </Button>
+            <Button type="submit" fullWidth isDisabled={form.submitting}>
               {form.submitting
-                ? form.isEdit ? '수정 중...' : '추가 중...'
+                ? form.isEdit
+                  ? '수정 중...'
+                  : '추가 중...'
                 : form.isEdit
                   ? '수정 완료'
                   : form.asBongnudo
                     ? '봉누도 클립 추가'
                     : '클립 추가'}
-            </motion.button>
-          </motion.div>
+            </Button>
+          </div>
         </motion.form>
         )}
       </motion.div>

@@ -262,20 +262,14 @@ export default function ClipView({
               {hasFilter ? '검색 결과가 없습니다.' : '아직 등록된 클립이 없습니다.'}
             </p>
             {session && !hasFilter && (
-              <button
-                onClick={handleOpen}
-                className="mt-4 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black rounded-2xl transition-all"
-              >
+              <Button className="mt-4" onPress={handleOpen}>
                 첫 클립 추가하기
-              </button>
+              </Button>
             )}
             {hasFilter && (
-              <button
-                onClick={clearFilters}
-                className="mt-4 text-sm font-bold text-indigo-500 hover:text-indigo-600 dark:hover:text-indigo-400"
-              >
+              <Button className="mt-4" variant="ghost" onPress={clearFilters}>
                 필터 초기화
-              </button>
+              </Button>
             )}
           </motion.div>
         ) : (

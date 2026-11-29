@@ -1,5 +1,6 @@
 'use client';
 
+import { Button } from '@heroui/react';
 import type { ScheduleScope } from '@/lib/schedule-scope';
 
 const SCOPES: { id: ScheduleScope; label: string; title: string }[] = [
@@ -16,24 +17,17 @@ export default function ScheduleScopeBar({
   onScope: (scope: ScheduleScope) => void;
 }) {
   return (
-    <div className="flex shrink-0 items-center">
-      <div className="flex rounded-lg border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-slate-900">
-        {SCOPES.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            title={item.title}
-            onClick={() => onScope(item.id)}
-            className={`rounded-md px-2.5 py-1 text-xs font-bold ${
-              scope === item.id
-                ? 'bg-white text-slate-900 shadow-sm dark:bg-slate-700 dark:text-white'
-                : 'text-slate-500 dark:text-slate-400'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+    <div className="flex shrink-0 items-center gap-1">
+      {SCOPES.map((item) => (
+        <Button
+          key={item.id}
+          size="sm"
+          variant={scope === item.id ? 'primary' : 'tertiary'}
+          onPress={() => onScope(item.id)}
+        >
+          <span title={item.title}>{item.label}</span>
+        </Button>
+      ))}
     </div>
   );
 }

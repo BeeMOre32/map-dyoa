@@ -1,6 +1,8 @@
 'use client';
 
 import { ExternalLink, Trash2, Play, Tv, Pencil, ArrowUpRight, Loader2, VolumeX, Volume2 } from 'lucide-react';
+import { Button } from '@heroui/react';
+import { buttonVariants } from '@heroui/styles';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -201,9 +203,7 @@ export default function ClipCard({ clip, onEdit, index = 0 }: ClipCardProps) {
       })
     : null;
 
-  function handleDelete(e: React.MouseEvent) {
-    e.preventDefault();
-    e.stopPropagation();
+  function handleDelete() {
     setShowConfirm(true);
   }
 
@@ -438,7 +438,7 @@ export default function ClipCard({ clip, onEdit, index = 0 }: ClipCardProps) {
         {/* 정보 영역 */}
         <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-2.5 sm:gap-2 sm:p-4">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-black text-slate-800 dark:text-white text-sm leading-snug line-clamp-2 flex-1">
+            <h3 className="line-clamp-2 flex-1 text-sm font-semibold leading-snug">
               {clip.title}
             </h3>
             <div className="flex items-center gap-1 shrink-0">
@@ -446,28 +446,32 @@ export default function ClipCard({ clip, onEdit, index = 0 }: ClipCardProps) {
                 href={clip.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-1.5 text-slate-300 dark:text-slate-600 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-lg transition-all"
+                className={buttonVariants({ variant: 'ghost', size: 'sm' })}
                 aria-label="클립 외부 링크"
               >
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="size-4" />
               </a>
               {session && (
                 <>
-                  <button
-                    onClick={() => onEdit?.(clip)}
-                    className="p-1.5 text-slate-300 dark:text-slate-600 hover:text-indigo-500 dark:hover:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-lg transition-all"
+                  <Button
+                    isIconOnly
+                    size="sm"
+                    variant="ghost"
                     aria-label="클립 수정"
+                    onPress={() => onEdit?.(clip)}
                   >
-                    <Pencil className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={handleDelete}
-                    disabled={deleting}
-                    className="p-1.5 text-slate-300 dark:text-slate-600 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-lg transition-all disabled:opacity-50"
+                    <Pencil className="size-4" />
+                  </Button>
+                  <Button
+                    isIconOnly
+                    size="sm"
+                    variant="danger-soft"
                     aria-label="클립 삭제"
+                    isDisabled={deleting}
+                    onPress={handleDelete}
                   >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                    <Trash2 className="size-4" />
+                  </Button>
                 </>
               )}
             </div>

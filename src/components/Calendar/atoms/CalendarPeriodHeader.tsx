@@ -39,7 +39,7 @@ export default function CalendarPeriodHeader({
             exit="exit"
             className="min-w-0"
           >
-            <h2 className="truncate text-lg font-black leading-none tracking-tight text-slate-800 dark:text-white sm:text-xl md:text-2xl">
+            <h2 className="truncate text-lg font-semibold leading-none tracking-tight sm:text-xl md:text-2xl">
               {weekRangeLabel}
             </h2>
             {weekYearLabel ? (
@@ -58,7 +58,7 @@ export default function CalendarPeriodHeader({
             exit="exit"
             className="min-w-0"
           >
-            <h2 className="truncate text-lg font-black leading-none tracking-tight text-slate-800 dark:text-white sm:text-xl md:text-2xl">
+            <h2 className="truncate text-lg font-semibold leading-none tracking-tight sm:text-xl md:text-2xl">
               {monthTitle}
             </h2>
           </motion.div>

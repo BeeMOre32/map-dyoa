@@ -1,8 +1,8 @@
 'use client';
 
 import { motion } from 'motion/react';
+import { Button } from '@heroui/react';
 import { FilterX } from 'lucide-react';
-import { statsInteractiveHover } from '@/lib/statsMotion';
 
 interface CalendarFilterEmptyBannerProps {
   favoritesOnly: boolean;
@@ -28,14 +28,9 @@ export default function CalendarFilterEmptyBanner({
             : '선택한 멤버·게임에 해당하는 일정이 이 기간에 없어요.'}
         </p>
       </div>
-      <motion.button
-        type="button"
-        onClick={onClear}
-        {...statsInteractiveHover}
-        className="shrink-0 rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-black text-amber-800 transition-colors hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200 dark:hover:bg-amber-900/40"
-      >
+      <Button size="sm" variant="outline" onPress={onClear}>
         필터 초기화
-      </motion.button>
+      </Button>
     </motion.div>
   );
 }

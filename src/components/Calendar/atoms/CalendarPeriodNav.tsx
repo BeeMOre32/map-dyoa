@@ -1,3 +1,6 @@
+'use client';
+
+import { Button } from '@heroui/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface CalendarPeriodNavProps {
@@ -5,28 +8,15 @@ interface CalendarPeriodNavProps {
   onNext: () => void;
 }
 
-export default function CalendarPeriodNav({
-  onPrev,
-  onNext,
-}: CalendarPeriodNavProps) {
+export default function CalendarPeriodNav({ onPrev, onNext }: CalendarPeriodNavProps) {
   return (
-    <div className="flex rounded-xl border border-slate-100 bg-white p-1 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-      <button
-        type="button"
-        onClick={onPrev}
-        className="rounded-xl p-1.5 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800"
-        aria-label="이전"
-      >
-        <ChevronLeft className="h-5 w-5 text-slate-600 dark:text-slate-400" />
-      </button>
-      <button
-        type="button"
-        onClick={onNext}
-        className="rounded-xl p-1.5 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800"
-        aria-label="다음"
-      >
-        <ChevronRight className="h-5 w-5 text-slate-600 dark:text-slate-400" />
-      </button>
+    <div className="flex items-center gap-1">
+      <Button isIconOnly size="sm" variant="outline" aria-label="이전" onPress={onPrev}>
+        <ChevronLeft className="size-4" />
+      </Button>
+      <Button isIconOnly size="sm" variant="outline" aria-label="다음" onPress={onNext}>
+        <ChevronRight className="size-4" />
+      </Button>
     </div>
   );
 }
