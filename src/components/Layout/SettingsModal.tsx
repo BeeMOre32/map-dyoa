@@ -9,7 +9,8 @@ import { CHROME_EXTENSION_NAME, CHROME_EXTENSION_URL } from '@/constants/extensi
 import { useCallback, useState } from 'react';
 import { Modal, Switch } from '@heroui/react';
 import { useTheme } from '@teispace/next-themes';
-import { useSession, signOut } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { signOutToHome } from '@/app/auth-actions';
 import { useRouter } from 'next/navigation';
 import { useEscapeKey } from '@/hooks/useEscapeKey';
 import { useModalDismiss } from '@/hooks/useModalDismiss';
@@ -252,17 +253,15 @@ function GeneralTab({
                 <span className="min-w-0 flex-1">관리자 대시보드</span>
                 <ChevronRight className="size-4 text-zinc-300 dark:text-zinc-600" />
               </button>
-              <button
-                type="button"
-                className={`${rowClass} text-red-600 dark:text-red-400`}
-                onClick={() => {
-                  signOut();
-                  onClose();
-                }}
-              >
-                <LogOut className="size-4" />
-                <span className="min-w-0 flex-1">로그아웃</span>
-              </button>
+              <form action={signOutToHome}>
+                <button
+                  type="submit"
+                  className={`${rowClass} text-red-600 dark:text-red-400`}
+                >
+                  <LogOut className="size-4" />
+                  <span className="min-w-0 flex-1">로그아웃</span>
+                </button>
+              </form>
             </>
           ) : (
             <button type="button" className={rowClass} onClick={() => go('/login')}>

@@ -6,7 +6,8 @@ import Image from 'next/image';
 import { Settings, LogIn, LogOut, Sun, Moon } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Button, Chip } from '@heroui/react';
-import { signOut, useSession } from 'next-auth/react';
+import { useSession } from 'next-auth/react';
+import { signOutToHome } from '@/app/auth-actions';
 import { useRouter } from 'next/navigation';
 import { useTheme } from '@teispace/next-themes';
 import Navigation from '../Navigation';
@@ -72,15 +73,17 @@ export default function Header() {
                 <Chip color="success" size="sm">
                   Admin
                 </Chip>
-                <Button
-                  isIconOnly
-                  aria-label="로그아웃"
-                  size="sm"
-                  variant="secondary"
-                  onPress={() => signOut()}
-                >
-                  <LogOut className="size-4" />
-                </Button>
+                <form action={signOutToHome}>
+                  <Button
+                    isIconOnly
+                    aria-label="로그아웃"
+                    size="sm"
+                    type="submit"
+                    variant="secondary"
+                  >
+                    <LogOut className="size-4" />
+                  </Button>
+                </form>
               </span>
             ) : (
               <span className="hidden sm:inline-flex">
