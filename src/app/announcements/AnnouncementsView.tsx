@@ -12,6 +12,7 @@ import {
   SettlementAugust2026PostBody,
   SettlementJuly2026PostBody,
   SettlementJune2026PostBody,
+  SettlementNovember2026PostBody,
   SettlementOctober2026PostBody,
   SettlementPostBody,
   SettlementSeptember2026PostBody,
@@ -70,7 +71,7 @@ export default function AnnouncementsView({
   uptimeBadge?: ReactNode;
 }) {
   const [expanded, setExpanded] = useState<Set<AccordionKey>>(
-    () => new Set(['settlement-2026-10']),
+    () => new Set(['settlement-2026-11']),
   );
 
   useEffect(() => {
@@ -114,6 +115,15 @@ export default function AnnouncementsView({
           onExpandedChange={setExpanded}
           className="flex flex-col gap-3"
         >
+          <NoticeItem
+            id="settlement-2026-11"
+            kind="정산 공개"
+            date="2026. 12. 10"
+            title="11월 후원 정산 · 잔여금 이월 안내"
+            summary="수익금 10,000원, 서버비 30,728원, 잔여금 79,459원은 다음 달로 이월합니다."
+          >
+            <SettlementNovember2026PostBody />
+          </NoticeItem>
           <NoticeItem
             id="settlement-2026-10"
             kind="정산 공개"

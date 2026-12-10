@@ -193,6 +193,10 @@ export default function HelpPage() {
                   <strong>의견 보내기</strong> — 설정에서 창으로 의견·오류·일정·기타 접수
                 </li>
                 <li>
+                  <strong>11월 후원 정산</strong> — 수익금 10,000원 · 서버비 30,728원 ·
+                  잔여 79,459원 이월
+                </li>
+                <li>
                   <strong>10월 후원 정산</strong> — 수익금 10,000원 · 서버비 31,243원 ·
                   잔여 100,187원 이월
                 </li>
@@ -202,7 +206,7 @@ export default function HelpPage() {
                 </li>
               </ul>
               <Link
-                href="/announcements#settlement-2026-10"
+                href="/announcements#settlement-2026-11"
                 className={`${buttonVariants({ variant: 'ghost', size: 'sm' })} mt-3`}
               >
                 <Megaphone className="size-4" />

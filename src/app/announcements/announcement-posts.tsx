@@ -393,6 +393,57 @@ export function UpdateJune2026PostBody() {
   );
 }
 
+const NOVEMBER_2026_DONATIONS = [
+  '7decd174b3826ba023ba85e6429c7369cca2d1b6d7788ee122c1f7ef9c228163647eb1cfb94a62c0eb4af0173bc6ef9d3138cf',
+  '7decd174b3826cf723ec81e3129c7368a0b56a04abecfefc18a2c7cd34975de69a2f83ccd195a6f294b420be01376c296d20195e',
+  '7decd174b3826cf423bed4b4459c736b80e8c39eb21432f248d00043618d1dc0725c7cfd5d4c198887ff0c3b2192a6ea870ecfb7',
+];
+
+export function SettlementNovember2026PostBody() {
+  return (
+    <Post>
+      <p>
+        약속드린 대로, <strong>후원 수익금 · 서버비 납부 · 남은 금액 기부</strong>를 투명하게
+        공개하기 위해 글을 남깁니다.
+      </p>
+      <p>
+        지난달(11월) 후원 수익금은 총 <strong>10,000원</strong>입니다. 후원해 주신 분들께
+        진심으로 감사드립니다.
+      </p>
+      <section className="space-y-2">
+        <h3 className="text-sm font-semibold">11월 후원 내역</h3>
+        <ul className="space-y-2 font-mono text-xs leading-relaxed break-all text-zinc-600 dark:text-zinc-300">
+          {NOVEMBER_2026_DONATIONS.map((id) => (
+            <li key={id}>{id}</li>
+          ))}
+        </ul>
+      </section>
+      <Ledger
+        title="11월 정산 내역"
+        rows={[
+          { label: '10월 이월 잔여금', value: '100,187원' },
+          { label: '11월 후원 수익금', value: '+ 10,000원' },
+          { label: '서버비', hint: '(tax 포함 $22 · 11/2 환율)', value: '− 30,728원' },
+          { label: '잔여금 (이월)', value: '79,459원' },
+        ]}
+        formula="계산: 100,187 + 10,000 − 30,728 = 79,459원"
+      />
+      <p>
+        잔여금 <strong>79,459원은 다음 달로 이월</strong>합니다.
+      </p>
+      <Notice status="warning">
+        <p>
+          연말 시즌이 돌아오면서 바쁜 날이 많아, 관리가 조금씩 소홀해지고 있는 것 같습니다.
+          틈틈이 서버 로그를 보며 관리하고 있으니, 내년으로 넘어가기 전까지 목표했던 업데이트를
+          준비해 보겠습니다.
+        </p>
+      </Notice>
+      <p>항상 건강하고 행복하세요.</p>
+      <p className="text-zinc-500">늘 사이트를 아껴 주시고 후원해 주셔서 진심으로 감사합니다.</p>
+    </Post>
+  );
+}
+
 export function SettlementOctober2026PostBody() {
   return (
     <Post>

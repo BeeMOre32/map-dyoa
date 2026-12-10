@@ -14,12 +14,12 @@ export interface Announcement {
 
 /** 홈·캘린더 등에 띄우는 공지 (한 건만) */
 export const announcementToast: Announcement = {
-  id: 'settlement-2026-10',
+  id: 'settlement-2026-11',
   type: 'info',
   accent: 'teal',
-  title: '10월 후원 정산',
-  content: '수익금 10,000원, 서버비 31,243원, 남은 100,187원은 다음 달로 이월합니다.',
-  href: '/announcements#settlement-2026-10',
+  title: '11월 후원 정산',
+  content: '수익금 10,000원, 서버비 30,728원, 남은 79,459원은 다음 달로 이월합니다.',
+  href: '/announcements#settlement-2026-11',
 };
 
 /** 중앙 팝업으로 띄울 공지. null이면 팝업 없이 토스트만 사용 */
