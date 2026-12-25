@@ -124,15 +124,16 @@ export default function StreamerView({
     if (search.trim() || activeGen !== null) {
       return { kind: 'filter' as const, text: `조건에 맞는 멤버 ${filtered.length}명` };
     }
-    if (liveFiltered.length > 0) {
+    const liveMembers = streamers.filter((s) => liveIds.has(s.id)).length;
+    if (liveMembers > 0) {
       return {
         kind: 'live' as const,
-        live: liveFiltered.length,
+        live: liveMembers,
         total: streamers.length,
       };
     }
     return { kind: 'default' as const, total: streamers.length };
-  }, [search, activeGen, filtered.length, liveFiltered.length, streamers.length]);
+  }, [search, activeGen, filtered.length, liveIds, streamers]);
 
   const refreshStatus = useMemo(() => {
     if (isRefreshing) return { kind: 'loading' as const, text: '갱신 중' };

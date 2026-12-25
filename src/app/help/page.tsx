@@ -238,6 +238,8 @@ export default function HelpPage() {
                 { href: '/clips', label: '클립', desc: '치지직 클립 모음' },
                 { href: '/bongnudo', label: '봉누도 2', desc: '시즌 종료 · 멤버·클립 아카이브' },
                 { href: '/hoi4', label: '전적', desc: 'HOI4 내전·국가 통계' },
+                { href: '/recap', label: '리캡', desc: '2026년 한 해 기록' },
+                { href: '/calendar/monthly', label: '통계', desc: '월별·누적 방송 기록' },
               ].map(({ href, label, desc }) => (
                 <Link key={href} href={href} className="block">
                   <Card variant="secondary">

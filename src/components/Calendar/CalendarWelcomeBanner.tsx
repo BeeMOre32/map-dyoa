@@ -91,7 +91,7 @@ export default function CalendarWelcomeBanner() {
                 지도동 방송 일정을 한곳에서
               </motion.p>
               <motion.ul
-                className="mt-2 space-y-1.5 text-[12px] font-medium leading-snug text-slate-600 dark:text-slate-400 sm:text-[13px]"
+                className="mt-2 hidden space-y-1.5 text-[12px] font-medium leading-snug text-slate-600 dark:text-slate-400 sm:block sm:text-[13px]"
                 variants={statsListVariants}
                 initial={reducedMotion ? false : 'hidden'}
                 animate="visible"
@@ -131,7 +131,7 @@ export default function CalendarWelcomeBanner() {
                     지도동 통계 보기
                   </Link>
                 </motion.div>
-                <span className="text-[10px] font-bold text-slate-400 dark:text-slate-500 sm:text-[11px]">
+                <span className="hidden text-[10px] font-bold text-slate-400 dark:text-slate-500 sm:inline sm:text-[11px]">
                   클립·라이브도 상단 메뉴에서 열 수 있어요.
                 </span>
               </div>

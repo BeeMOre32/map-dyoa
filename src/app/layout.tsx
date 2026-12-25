@@ -3,6 +3,7 @@ import './globals.css';
 import { Inter } from 'next/font/google';
 import AuthProvider from '@/providers/AuthProvider';
 import Header from '@/components/Layout/Header';
+import { MobileTabBar } from '@/components/Navigation';
 import PromotionToastStack from '@/components/Common/PromotionToastStack';
 import FeedbackReplyWatcher from '@/components/Layout/FeedbackReplyWatcher';
 import { ToastProvider } from '@/components/Common/Toaster';
@@ -60,6 +61,7 @@ export default async function RootLayout({
                   <div className="flex min-h-0 flex-1 flex-col overflow-y-auto sm:overflow-hidden">
                     {children}
                   </div>
+                  <MobileTabBar />
                   <PromotionToastStack />
                 </main>
               </ToastProvider>

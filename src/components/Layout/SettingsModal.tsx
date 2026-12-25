@@ -3,7 +3,7 @@
 import {
   Sun, Moon, HelpCircle, Shield, LogIn, LogOut,
   LayoutDashboard, EyeOff, Heart, Megaphone, History, BarChart3, Server, Puzzle,
-  Timer, FlaskConical, Car, MessageSquare, ChevronRight,
+  Timer, FlaskConical, Car, MessageSquare, ChevronRight, Compass,
 } from 'lucide-react';
 import { CHROME_EXTENSION_NAME, CHROME_EXTENSION_URL } from '@/constants/extension';
 import { useCallback, useState } from 'react';
@@ -110,6 +110,7 @@ function GeneralTab({
     'flex w-full items-center gap-2.5 px-3 py-2.5 text-left text-sm font-medium text-zinc-900 hover:bg-zinc-50 dark:text-zinc-100 dark:hover:bg-zinc-900';
 
   const links: { href: string; icon: React.ReactNode; label: string; hint?: string }[] = [
+    { href: '/recap', icon: <Compass className="size-4" />, label: '2026 지도동 리캡' },
     { href: '/bongnudo', icon: <Car className="size-4" />, label: '봉누도 2', hint: '종료' },
     { href: '/lab/time-attack', icon: <Timer className="size-4" />, label: '호이고사', hint: 'β' },
     { href: '/lab', icon: <FlaskConical className="size-4" />, label: '실험실' },

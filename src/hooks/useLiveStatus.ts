@@ -128,6 +128,10 @@ function seedFromServer(ids: string[]) {
 
 export function useLiveStatus(initialLiveIds?: string[]): LiveStatusState {
   const [state, setState] = useState<LiveStatusState>(() => {
+    // 헤더가 이미 받아 둔 값이 있으면 RSC 초기값보다 그걸 쓴다.
+    if (lastFetchedAt > 0) {
+      return buildState();
+    }
     if (initialLiveIds !== undefined) {
       return {
         liveIds: new Set(initialLiveIds),
@@ -139,9 +143,6 @@ export function useLiveStatus(initialLiveIds?: string[]): LiveStatusState {
         isStale: true,
         refresh: refreshLiveStatus,
       };
-    }
-    if (lastFetchedAt > 0) {
-      return buildState();
     }
     return {
       liveIds: new Set(),
@@ -162,14 +163,17 @@ export function useLiveStatus(initialLiveIds?: string[]): LiveStatusState {
   useEffect(() => {
     stateListeners.add(setState);
 
+    if (lastFetchedAt === 0 && initialLiveIds !== undefined) {
+      seedFromServer(initialLiveIds);
+    }
+
     if (stateListeners.size === 1) {
-      if (initialLiveIds !== undefined) {
-        seedFromServer(initialLiveIds);
-      }
       fetchLiveStatus();
       startPolling();
       startStaleCheck();
       document.addEventListener('visibilitychange', onVisibilityChange);
+    } else if (lastFetchedAt === 0 || Date.now() - lastFetchedAt >= LIVE_STATUS_STALE_MS) {
+      fetchLiveStatus();
     }
 
     return () => {

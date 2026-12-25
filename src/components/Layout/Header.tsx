@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Settings, LogIn, LogOut, Sun, Moon } from 'lucide-react';
@@ -14,19 +14,24 @@ import Navigation from '../Navigation';
 import SettingsModal from './SettingsModal';
 import { SITE_BRAND, SITE_NAME, SITE_PRIMARY_TITLE } from '@/lib/site';
 
-export default function Header() {
-  const { data: session } = useSession();
-  const router = useRouter();
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
+const subscribe = () => () => {};
 
-  useEffect(() => setMounted(true), []);
+export default function Header() {
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   if (!mounted)
     return (
       <header className="py-3 px-6 md:px-8 border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950 flex justify-between items-center shrink-0" />
     );
+
+  return <SiteHeader />;
+}
+
+function SiteHeader() {
+  const { data: session } = useSession();
+  const router = useRouter();
+  const { resolvedTheme, setTheme } = useTheme();
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
     <>
@@ -35,7 +40,7 @@ export default function Header() {
           <Link
             href="/"
             aria-label={`${SITE_BRAND} ${SITE_PRIMARY_TITLE}`}
-            className="flex items-center gap-2 sm:gap-2.5 group min-w-0 max-w-[52%] sm:max-w-none"
+            className="flex items-center gap-2 sm:gap-2.5 group min-w-0"
           >
             <motion.div
               className="w-8 h-8 sm:w-10 sm:h-10 rounded-2xl overflow-hidden shadow-lg shadow-indigo-200 dark:shadow-none"

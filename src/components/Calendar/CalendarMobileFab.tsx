@@ -40,7 +40,7 @@ export default function CalendarMobileFab({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.97 }}
               transition={{ duration: 0.16 }}
-              className="absolute bottom-24 right-4 w-52 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/95"
+              className="absolute bottom-[calc(11.25rem+env(safe-area-inset-bottom,0px))] right-4 w-52 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xl backdrop-blur dark:border-slate-700 dark:bg-slate-900/95"
               onClick={(e) => e.stopPropagation()}
             >
               <Button fullWidth variant="ghost" className="justify-start" onPress={onGoToday}>
@@ -67,7 +67,7 @@ export default function CalendarMobileFab({
 
       <Button
         isIconOnly
-        className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] right-3 z-50 md:hidden sm:right-4"
+        className="fixed bottom-[calc(8.25rem+env(safe-area-inset-bottom,0px))] right-3 z-50 md:hidden sm:right-4"
         aria-label="빠른 메뉴 열기"
         onPress={onToggle}
       >
