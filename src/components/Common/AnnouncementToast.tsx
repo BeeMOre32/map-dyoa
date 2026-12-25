@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
 import { Megaphone, X, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { announcementToast, announcementPopup } from '@/config/announcements';
-import type { Announcement, AnnouncementAccent } from '@/config/announcements';
+import type { AnnouncementAccent } from '@/config/announcements';
 import { ANNOUNCEMENT_DISMISS_KEY } from './announcement-shared';
 
 const STORAGE_KEY = ANNOUNCEMENT_DISMISS_KEY;
@@ -57,36 +58,55 @@ const ACCENT_THEMES: Record<
 type Props = {
   /** true면 부모 스택에서 위치·너비만 잡고, fixed는 쓰지 않습니다. */
   stacked?: boolean;
+  /** true면 헤더 아래 배너처럼 본문 흐름에 넣습니다. */
+  inline?: boolean;
+  /** 같은 제목의 사이트 공지가 있으면 중복 노출을 막습니다. */
+  suppressTitle?: string | null;
 };
 
-export default function AnnouncementToast({ stacked }: Props) {
-  const [target, setTarget] = useState<Announcement | null>(null);
+const listeners = new Set<() => void>();
 
-  useEffect(() => {
-    if (announcementPopup) return;
-    const timer = setTimeout(() => {
-      try {
-        const dismissed: string[] = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-        if (!dismissed.includes(announcementToast.id)) {
-          setTarget(announcementToast);
-        }
-      } catch {}
-    }, 1500);
-    return () => clearTimeout(timer);
-  }, []);
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function isDismissed() {
+  try {
+    const dismissed: string[] = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+    return dismissed.includes(announcementToast.id);
+  } catch {
+    return false;
+  }
+}
+
+export default function AnnouncementToast({ stacked, inline, suppressTitle }: Props) {
+  const pathname = usePathname();
+  const dismissed = useSyncExternalStore(subscribe, isDismissed, () => true);
+  const [closed, setClosed] = useState(false);
+  const target =
+    pathname !== '/recap' &&
+    !announcementPopup &&
+    !dismissed &&
+    !closed &&
+    suppressTitle !== announcementToast.title
+      ? announcementToast
+      : null;
 
   const dismiss = () => {
-    if (!target) return;
     try {
-      const dismissed: string[] = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-      localStorage.setItem(STORAGE_KEY, JSON.stringify([...new Set([...dismissed, target.id])]));
+      const stored: string[] = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...new Set([...stored, announcementToast.id])]));
     } catch {}
-    setTarget(null);
+    setClosed(true);
+    listeners.forEach((listener) => listener());
   };
 
-  const outer = stacked
-    ? 'relative w-full pointer-events-auto'
-    : 'fixed bottom-4 right-4 z-[280] w-[min(320px,calc(100vw-2rem))] pointer-events-auto';
+  const outer = inline
+    ? 'relative w-full'
+    : stacked
+      ? 'relative w-full pointer-events-auto'
+      : 'fixed bottom-4 right-4 z-[280] w-[min(320px,calc(100vw-2rem))] pointer-events-auto';
 
   const theme = ACCENT_THEMES[target?.accent ?? 'indigo'];
 
@@ -102,8 +122,10 @@ export default function AnnouncementToast({ stacked }: Props) {
         >
           <div
             className={cn(
-              'flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm shadow-lg backdrop-blur-sm',
-              theme.box,
+              'flex items-start gap-3 px-4 py-3 text-sm',
+              inline
+                ? `border-b ${theme.box}`
+                : `rounded-2xl border shadow-lg backdrop-blur-sm ${theme.box}`,
             )}
           >
             <Megaphone className={cn('mt-0.5 h-4 w-4 shrink-0', theme.icon)} />

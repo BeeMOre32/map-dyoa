@@ -1,5 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { getClipsPaginated, getSchedulesByDateRange } from '@/lib/data-fetching';
+import { listClipWeekRecommends } from '@/lib/clip-week';
 import { clipRecap, recapEnd, recapStart, RECAP_YEAR, scheduleRecap } from '@/lib/recap';
 import { buildPageMetadata } from '@/lib/site';
 import RecapStory from './RecapStory';
@@ -8,6 +9,8 @@ export const metadata = buildPageMetadata({
   title: `${RECAP_YEAR} 지도동 리캡`,
   description: '올해의 방송 일정부터 여러분이 추천한 명장면까지, 지도동의 한 해를 다시 펼쳐 보세요.',
   path: '/recap',
+  ogImage: '/recap/opengraph-image',
+  ogImageAlt: `${RECAP_YEAR} 지도동 리캡`,
 });
 
 const cacheKey = [String(RECAP_YEAR), process.env.MAP_DYOA_SERVER_URL ?? 'local'];
@@ -27,7 +30,7 @@ const getClipSummary = unstable_cache(
     (page) => getClipsPaginated({ page, pageSize: 100, sort: 'newest' }),
     Date.now(),
   ),
-  ['recap-clips', ...cacheKey],
+  ['recap-clips-v2', ...cacheKey],
   { revalidate: 600, tags: ['clips'] },
 );
 
@@ -42,5 +45,25 @@ export default async function RecapPage() {
       return null;
     }),
   ]);
-  return <RecapStory schedules={schedules} clips={clips} />;
+
+  let clipSummary = clips;
+  if (clipSummary && (!clipSummary.favorite || clipSummary.favorite.votes < 5)) {
+    const week = await listClipWeekRecommends(5).catch(() => []);
+    const top = week[0];
+    if (top) {
+      clipSummary = {
+        ...clipSummary,
+        favorite: {
+          title: top.title,
+          url: top.url,
+          votes: top.weekRecommends || top.recommends,
+          source: 'week',
+        },
+        top: clipSummary.top,
+        tied: 1,
+      };
+    }
+  }
+
+  return <RecapStory schedules={schedules} clips={clipSummary} />;
 }

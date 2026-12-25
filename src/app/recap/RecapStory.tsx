@@ -2,8 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Download, RotateCcw, Share2, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Compass, Download, RotateCcw, Share2 } from 'lucide-react';
 import { useToast } from '@/components/Common/Toaster';
 import { extractChzzkClipId } from '@/lib/chzzk';
 import { RECAP_YEAR, type RecapData } from '@/lib/recap';
@@ -148,12 +148,32 @@ function chapters({ schedules: s, clips: c }: RecapData): Chapter[] {
       tone: 'lime',
     });
     const pick = c.favorite;
-    if (pick) {
+    const thinYearPick = !!pick && pick.source !== 'week' && pick.votes < 5 && (c.top?.length ?? 0) > 0;
+    if (thinYearPick) {
+      result.push({
+        label: '팬들이 남긴 추천',
+        title: <>아직 표가<br />모이는 중</>,
+        text: <>지금까지 추천이 모인 장면이에요.<br />표가 더 쌓이면 올해의 명장면이 정해져요.</>,
+        art: (
+          <ol className={styles.ranks}>
+            {c.top.map((row, index) => (
+              <li key={row.url}>
+                <span>{pad(index + 1)}</span>
+                <strong>{row.title}</strong>
+                <b>{number(row.votes)}표</b>
+              </li>
+            ))}
+          </ol>
+        ),
+      });
+    } else if (pick) {
       const embed = extractChzzkClipId(pick.url);
       result.push({
-        label: '팬들이 고른 명장면',
-        title: <>여러분의<br />추천 1위</>,
-        text: <>{pick.title}<br />누적 추천 {number(pick.votes)}표{c.tied > 1 && ` · 공동 1위 ${c.tied}개 중 한 편`}</>,
+        label: pick.source === 'week' ? '이번 주 추천' : '팬들이 고른 명장면',
+        title: pick.source === 'week' ? <>이번 주<br />팬들이 고른 장면</> : <>여러분의<br />추천 1위</>,
+        text: pick.source === 'week'
+          ? <>{pick.title}<br />이번 주 추천 {number(pick.votes)}표</>
+          : <>{pick.title}<br />누적 추천 {number(pick.votes)}표{c.tied > 1 && ` · 공동 1위 ${c.tied}개 중 한 편`}</>,
         art: (
           <div className={styles.video}>
             {embed && <iframe title={pick.title} src={`https://chzzk.naver.com/embed/clip/${embed}`} allowFullScreen />}
@@ -185,21 +205,40 @@ export default function RecapStory(data: RecapData) {
   const slide = slides[current];
   const end = current === last;
 
+  const goTo = useCallback((next: number) => {
+    const clamped = Math.max(0, Math.min(last, next));
+    setIndex(clamped);
+    const hash = `#${clamped + 1}`;
+    if (window.location.hash !== hash) history.replaceState(null, '', hash);
+  }, [last]);
+
+  useEffect(() => {
+    function syncHash() {
+      const fromHash = Number(window.location.hash.replace('#', ''));
+      if (Number.isInteger(fromHash) && fromHash >= 1 && fromHash <= slides.length) {
+        setIndex(fromHash - 1);
+      }
+    }
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, [slides.length]);
+
   useEffect(() => {
     function keyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.target instanceof Element && event.target !== document.body && !root.current?.contains(event.target)) return;
-      if (event.key === 'ArrowLeft') setIndex((i) => Math.max(0, i - 1));
-      if (event.key === 'ArrowRight') setIndex((i) => Math.min(last, i + 1));
-      if (event.key === 'Home') setIndex(0);
-      if (event.key === 'End') setIndex(last);
+      if (event.key === 'ArrowLeft') goTo(current - 1);
+      if (event.key === 'ArrowRight') goTo(current + 1);
+      if (event.key === 'Home') goTo(0);
+      if (event.key === 'End') goTo(last);
     }
     window.addEventListener('keydown', keyDown);
     return () => window.removeEventListener('keydown', keyDown);
-  }, [last]);
+  }, [current, goTo, last]);
 
   async function share() {
-    const url = `${getShareableSiteUrl()}/recap`;
+    const url = `${getShareableSiteUrl()}/recap#${current + 1}`;
     try {
       if (navigator.share) await navigator.share({ title: `${RECAP_YEAR} 지도동 리캡`, url });
       else {
@@ -229,7 +268,7 @@ export default function RecapStory(data: RecapData) {
         const dy = point.clientY - touch.current.y;
         touch.current = null;
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-          setIndex(Math.max(0, Math.min(last, current + (dx < 0 ? 1 : -1))));
+          goTo(current + (dx < 0 ? 1 : -1));
         }
       }}
     >
@@ -237,7 +276,6 @@ export default function RecapStory(data: RecapData) {
         <div className={styles.mast}>
           <Compass size={22} /> MAP-DYOA / {RECAP_YEAR}
           <button onClick={share} aria-label="리캡 공유"><Share2 size={19} /></button>
-          <Link href="/calendar" prefetch={false} className="size-11" aria-label="리캡 닫고 캘린더로"><X size={22} /></Link>
         </div>
         <div className={styles.track} aria-hidden>
           {slides.map(({ label }, i) => <i key={label} data-on={i <= current} />)}
@@ -271,8 +309,8 @@ export default function RecapStory(data: RecapData) {
         </div>
         <div className={styles.controls}>
           <span>{pad(current + 1)} / {pad(slides.length)}</span>
-          {current > 0 && <button aria-label="이전 장" onClick={() => setIndex(current - 1)}><ArrowLeft /></button>}
-          <button className={styles.next} onClick={() => setIndex(end ? 0 : current + 1)}>
+          {current > 0 && <button aria-label="이전 장" onClick={() => goTo(current - 1)}><ArrowLeft /></button>}
+          <button className={styles.next} onClick={() => goTo(end ? 0 : current + 1)}>
             {end ? '다시 보기' : current === 0 ? '한 해 돌아보기' : '다음'}
             {end ? <RotateCcw size={20} /> : <ArrowRight size={22} />}
           </button>

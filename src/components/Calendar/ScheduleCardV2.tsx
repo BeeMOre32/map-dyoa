@@ -103,6 +103,9 @@ export default function ScheduleCardV2({
   bandRole,
 }: Props) {
   const href = scheduleCardHref(schedule);
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === 'dark';
+  useMinuteClock();
   if (isBongnudoHubSchedule(schedule)) {
     return (
       <BongnudoScheduleChip
@@ -117,9 +120,6 @@ export default function ScheduleCardV2({
     e.stopPropagation();
     markModalSoftNav();
   };
-  const { resolvedTheme } = useTheme();
-  const isDark = resolvedTheme === 'dark';
-  useMinuteClock();
   const startD = new Date(schedule.startTime);
   const isToday_ = isValid(startD) && isToday(startD);
   const isLive = isScheduleLiveOnCard(schedule, liveStreamerIds);
@@ -163,7 +163,7 @@ export default function ScheduleCardV2({
           <span className="shrink-0 text-sm font-semibold tabular-nums text-slate-700 dark:text-slate-200">
             {formatScheduleHHmm(schedule)}
           </span>
-          <span className="min-w-0 flex-1 truncate text-[15px] font-semibold leading-snug text-slate-900 dark:text-white">
+          <span className="min-w-0 flex-1 line-clamp-2 text-[15px] font-semibold leading-snug text-slate-900 dark:text-white">
             {schedule.title}
           </span>
           {isLive && <LiveBadge compact />}
@@ -204,7 +204,7 @@ export default function ScheduleCardV2({
             <span className="shrink-0 font-semibold tabular-nums text-slate-600 dark:text-slate-300">
               {schedule.isGuerrilla ? '미정' : formatScheduleHHmm(schedule)}
             </span>
-            <span className="min-w-0 flex-1 truncate font-semibold text-slate-900 dark:text-white">
+            <span className="min-w-0 flex-1 line-clamp-2 font-semibold text-slate-900 dark:text-white">
               {schedule.title}
             </span>
             {isLive && <LiveBadge compact />}
@@ -272,7 +272,7 @@ export default function ScheduleCardV2({
           </div>
 
           <p
-            className={`line-clamp-2 text-[15px] font-semibold leading-snug tracking-tight ${
+            className={`line-clamp-3 text-[15px] font-semibold leading-snug tracking-tight ${
               hasGame && !gameColor
                 ? 'text-amber-950 dark:text-amber-50'
                 : 'text-slate-900 dark:text-white'

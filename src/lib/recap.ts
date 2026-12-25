@@ -83,6 +83,7 @@ export async function clipRecap(
   const seen = new Set<string>();
   let votes = 0;
   let favorite: { title: string; url: string; votes: number } | null = null;
+  const ranked: { title: string; url: string; votes: number }[] = [];
   let tied = 0;
   let pages = 1;
   for (let page = 1; page <= pages; page++) {
@@ -100,13 +101,22 @@ export async function clipRecap(
       const count = clip.recommends ?? 0;
       votes += count;
       if (!count) continue;
+      ranked.push({ title: clip.title, url: clip.url, votes: count });
       if (count > (favorite?.votes ?? 0)) {
         favorite = { title: clip.title, url: clip.url, votes: count };
         tied = 1;
       } else if (count === favorite?.votes) tied++;
     }
   }
-  return { total: seen.size, votes, favorite, tied };
+  return {
+    total: seen.size,
+    votes,
+    favorite: favorite
+      ? { ...favorite, source: 'year' as 'year' | 'week' }
+      : null,
+    top: ranked.sort((a, b) => b.votes - a.votes || a.title.localeCompare(b.title, 'ko')).slice(0, 3),
+    tied,
+  };
 }
 
 export type RecapData = {

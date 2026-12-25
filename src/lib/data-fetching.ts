@@ -273,9 +273,9 @@ const CLIP_INCLUDE = {
 /**
  * 클립 페이지네이션 (서버사이드 필터링 포함)
  */
-export type ClipSortOption = 'newest' | 'oldest' | 'date_desc' | 'date_asc' | 'title';
+export type ClipSortOption = 'newest' | 'oldest' | 'date_desc' | 'date_asc' | 'title' | 'recommends';
 
-const CLIP_SORT_MAP: Record<ClipSortOption, Prisma.ClipOrderByWithRelationInput> = {
+const CLIP_SORT_MAP: Record<Exclude<ClipSortOption, 'recommends'>, Prisma.ClipOrderByWithRelationInput> = {
   newest:    { createdAt: 'desc' },
   oldest:    { createdAt: 'asc' },
   date_desc: { clipDate: 'desc' },
@@ -362,7 +362,7 @@ export async function getClipsPaginated({
     getPrismaForDomain().clip.findMany({
       where,
       include: CLIP_INCLUDE,
-      orderBy: CLIP_SORT_MAP[sort],
+      orderBy: CLIP_SORT_MAP[sort === 'recommends' ? 'newest' : sort],
       skip: (page - 1) * pageSize,
       take: pageSize,
     }),

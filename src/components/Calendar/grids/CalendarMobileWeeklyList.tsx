@@ -94,7 +94,7 @@ export default function CalendarMobileWeeklyList({
             <section
               key={dateKey}
               ref={today ? todayMobileRef : null}
-              className={`overflow-hidden rounded-2xl border ${
+              className={`scroll-mt-2 overflow-hidden rounded-2xl border ${
                 today
                   ? 'border-indigo-200/80 bg-white shadow-sm ring-1 ring-indigo-100/80 dark:border-indigo-800/60 dark:bg-slate-900 dark:ring-indigo-900/40'
                   : 'border-slate-200/80 bg-white/90 dark:border-slate-800 dark:bg-slate-900/80'

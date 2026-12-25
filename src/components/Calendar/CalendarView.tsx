@@ -161,6 +161,9 @@ export default function CalendarView(props: CalendarViewProps) {
               legacyUi={state.legacyUi}
               liveStreamerIds={state.liveStreamerIds}
               onCellClick={state.handleMonthCellClick}
+              todayMobileRef={
+                state.viewMode === 'monthly' ? state.todayMobileRef : undefined
+              }
             />
           )}
         </div>

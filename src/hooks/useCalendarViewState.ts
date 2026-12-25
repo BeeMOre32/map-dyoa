@@ -139,13 +139,21 @@ export function useCalendarViewState({
   }, [mounted, viewMode, selectedStreamers, selectedGames]);
 
   useEffect(() => {
-    if (viewMode === 'weekly' && todayMobileRef.current) {
-      todayMobileRef.current.scrollIntoView({
-        behavior: 'smooth',
+    if (!mounted) return;
+    if (typeof window === 'undefined') return;
+    if (window.matchMedia('(min-width: 640px)').matches) return;
+
+    const scrollToToday = () => {
+      todayMobileRef.current?.scrollIntoView({
+        behavior: 'auto',
         block: 'start',
       });
-    }
-  }, [viewMode, currentDate]);
+    };
+
+    scrollToToday();
+    const frame = requestAnimationFrame(scrollToToday);
+    return () => cancelAnimationFrame(frame);
+  }, [mounted, viewMode, currentDate]);
 
   const applyFavorites = useCallback(() => {
     if (favorites.length === 0) return;

@@ -8,8 +8,8 @@ export const metadata = buildPageMetadata({
   path: '/clips',
 });
 
-const PAGE_SIZE = 20;
-const VALID_SORTS: ClipSortOption[] = ['newest', 'oldest', 'date_desc', 'date_asc', 'title'];
+const PAGE_SIZE = 40;
+const VALID_SORTS: ClipSortOption[] = ['newest', 'oldest', 'date_desc', 'date_asc', 'title', 'recommends'];
 const CLIP_MONTH_PARAM = /^\d{4}-\d{2}$/;
 
 export default async function ClipsPage({

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useSyncExternalStore, type ReactNode } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import {
@@ -31,7 +31,7 @@ const TIPS: { id: string; icon: typeof LayoutGrid; text: ReactNode }[] = [
     text: (
       <>
         <strong className="font-black text-slate-700 dark:text-slate-200">멀티뷰</strong>는
-        상단 메뉴에서 여러 방송을 한 화면에 같이 볼 수 있어요.
+        멤버 페이지에서 여러 방송을 골라 한 화면에 같이 볼 수 있어요.
       </>
     ),
   },
@@ -47,19 +47,24 @@ const TIPS: { id: string; icon: typeof LayoutGrid; text: ReactNode }[] = [
   },
 ];
 
+const welcomeListeners = new Set<() => void>();
+
+function subscribeWelcome(listener: () => void) {
+  welcomeListeners.add(listener);
+  return () => welcomeListeners.delete(listener);
+}
+
+function welcomeVisible() {
+  return !localStorage.getItem(CALENDAR_WELCOME_DISMISSED_KEY);
+}
+
 export default function CalendarWelcomeBanner() {
   const reducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    if (localStorage.getItem(CALENDAR_WELCOME_DISMISSED_KEY)) return;
-    setVisible(true);
-  }, []);
+  const visible = useSyncExternalStore(subscribeWelcome, welcomeVisible, () => false);
 
   const dismiss = () => {
     dismissOnboarding();
-    setVisible(false);
+    welcomeListeners.forEach((listener) => listener());
   };
 
   return (
@@ -132,7 +137,7 @@ export default function CalendarWelcomeBanner() {
                   </Link>
                 </motion.div>
                 <span className="hidden text-[10px] font-bold text-slate-400 dark:text-slate-500 sm:inline sm:text-[11px]">
-                  클립·라이브도 상단 메뉴에서 열 수 있어요.
+                  클립·라이브도 메뉴에서 열 수 있어요.
                 </span>
               </div>
             </div>

@@ -180,6 +180,7 @@
 }
 .ranks li:first-child, .timeline li:first-child { border-top: 1px solid var(--line); }
 .ranks img { width: clamp(42px, 5vw, 64px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.ranks strong { min-width: 0; overflow-wrap: anywhere; }
 .ranks b { margin-left: auto; white-space: nowrap; font-size: .8em; }
 .timeline li { font-size: clamp(17px, 1.75vw, 24px); }
 .stamp {

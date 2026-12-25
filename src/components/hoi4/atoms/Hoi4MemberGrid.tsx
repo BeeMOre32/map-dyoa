@@ -128,7 +128,7 @@ export default function Hoi4MemberGrid({
                     {entry.nations.slice(0, 3).map((n) => (
                       <span
                         key={n}
-                        className="max-w-full truncate rounded-md border border-amber-100 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-700 dark:border-amber-800/40 dark:bg-amber-900/20 dark:text-amber-400"
+                        className="max-w-full rounded-md border border-amber-100 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold leading-tight text-amber-700 dark:border-amber-800/40 dark:bg-amber-900/20 dark:text-amber-400"
                       >
                         {n}
                       </span>

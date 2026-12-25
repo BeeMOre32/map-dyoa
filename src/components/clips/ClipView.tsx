@@ -218,6 +218,7 @@ export default function ClipView({
             }
             options={[
               { id: 'newest', label: '최신순' },
+              { id: 'recommends', label: '추천순' },
               { id: 'oldest', label: '오래된순' },
               { id: 'date_desc', label: '날짜 최신' },
               { id: 'date_asc', label: '날짜 오래된' },

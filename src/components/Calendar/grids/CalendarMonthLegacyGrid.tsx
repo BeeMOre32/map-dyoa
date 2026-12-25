@@ -1,5 +1,6 @@
 'use client';
 
+import type { RefObject } from 'react';
 import { format, isSameMonth, isToday } from 'date-fns';
 import { AnimatePresence, motion } from 'motion/react';
 import ScheduleCard from '@/components/Calendar/ScheduleCard';
@@ -24,6 +25,7 @@ interface CalendarMonthLegacyGridProps {
   legacyUi: boolean;
   liveStreamerIds: Set<string>;
   onCellClick: (day: Date) => void;
+  todayMobileRef?: RefObject<HTMLDivElement | null>;
 }
 
 export default function CalendarMonthLegacyGrid({
@@ -35,6 +37,7 @@ export default function CalendarMonthLegacyGrid({
   legacyUi,
   liveStreamerIds,
   onCellClick,
+  todayMobileRef,
 }: CalendarMonthLegacyGridProps) {
   return (
     <>
@@ -91,8 +94,9 @@ export default function CalendarMonthLegacyGrid({
               return (
                 <div
                   key={dateKey}
+                  ref={today ? todayMobileRef : undefined}
                   onClick={() => onCellClick(day)}
-                  className={`group flex cursor-pointer flex-col overflow-hidden border-b border-r border-slate-100 p-2 transition-all duration-300 hover:bg-slate-50/50 dark:border-slate-800 dark:hover:bg-slate-800/80 ${
+                  className={`group flex scroll-mt-2 cursor-pointer flex-col overflow-hidden border-b border-r border-slate-100 p-2 transition-all duration-300 hover:bg-slate-50/50 dark:border-slate-800 dark:hover:bg-slate-800/80 ${
                     !isSelectedMonth && viewMode === 'monthly'
                       ? 'bg-slate-50/30 opacity-50 dark:bg-slate-950/60'
                       : ''
