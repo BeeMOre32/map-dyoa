@@ -5,6 +5,7 @@ import AuthProvider from '@/providers/AuthProvider';
 import Header from '@/components/Layout/Header';
 import { MobileTabBar } from '@/components/Navigation';
 import PromotionToastStack from '@/components/Common/PromotionToastStack';
+import NewYearEffect from '@/components/Common/NewYearEffect';
 import FeedbackReplyWatcher from '@/components/Layout/FeedbackReplyWatcher';
 import { ToastProvider } from '@/components/Common/Toaster';
 import PwaRegistrar from '@/components/Common/PwaRegistrar';
@@ -59,6 +60,7 @@ export default async function RootLayout({
                 <main className="h-dvh w-full bg-slate-50/50 dark:bg-slate-950 flex flex-col overflow-hidden transition-colors duration-300">
                   <Header />
                   <PromotionToastStack />
+                  <NewYearEffect />
                   <div className="flex min-h-0 flex-1 flex-col overflow-y-auto sm:overflow-hidden">
                     {children}
                   </div>
